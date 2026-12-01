@@ -9,7 +9,7 @@ Solução de autodiscover e autconfig centralizada para consultar multiplos serv
 
 
 
-# 🚀 Deploy do Serviço Centralizado de Autodiscover e Autoconfig
+# 🚀 Deploy do Serviço Centralizado Autoconfig
 
 Este documento descreve a implantação de uma solução centralizada para configuração automática de e-mail (Autodiscover para Outlook e Autoconfig para Thunderbird) para um ambiente com **múltiplos servidores ISPConfig independentes**.
 
