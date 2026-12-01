@@ -2,6 +2,11 @@
 
 Solução de autodiscover e autconfig centralizada para consultar multiplos servidores ISPConfig e fornecer a configuração correta para os clientes de e-mail baseado em qual servidor o dominio e conta estão hospedados.
 
+<img width="1255" height="939" alt="image" src="https://github.com/user-attachments/assets/7891ccb7-ce7b-46d1-8b2b-0df0d797155e" />
+
+
+<img width="875" height="709" alt="image" src="https://github.com/user-attachments/assets/e3651099-0f1a-4a66-b516-01c60738cd61" />
+
 
 
 # 🚀 Deploy do Serviço Centralizado de Autodiscover e Autoconfig
@@ -36,9 +41,9 @@ Para cada um dos 6 painéis, faça o seguinte:
 ## 2. Criação do Site no Servidor de Descoberta
 
 No servidor web onde o serviço ficará hospedado:
-1. Crie um site no ISPConfig chamado `autoconfig.hosting.com.br` (ou similar) com suporte a PHP e SSL.
+1. Crie um site no ISPConfig chamado `autoconfig.provedor.com.br` (ou similar) com suporte a PHP e SSL.
 2. Adicione `autodiscover` como alias para este mesmo site. Site config adicionar: ServerAlias autodiscover.*
-3. Acesse a raiz do site via SSH (`/var/www/autoconfig.hosting.com.br/web`) e envie os arquivos para ela.
+3. Acesse a raiz do site via SSH (`/var/www/autoconfig.provedor.com.br/web`) e envie os arquivos para ela.
 
 ---
 
@@ -51,17 +56,17 @@ Aqui você define via array todos servidores ISPCOnfig onde você possue contas 
 
         [
             'name'  => 'ISPCONFIG1',
-            'url'   => 'https://isp01.exemplo.com.br:8080/remote/json.php',
+            'url'   => 'https://isp01.provedor.com.br:8080/remote/json.php',
             'user'  => 'autodiscover_ro',
             'pass'  => 'SENHA_PAINEL1',
-            'fallback_mail_host' => 'isp01.exemplo.com.br',
+            'fallback_mail_host' => 'isp01.provedor.com.br',
         ],
         [
             'name'  => 'ISPCONFIG2',
-            'url'   => 'https://isp01.exemplo.com.br:8080/remote/json.php',
+            'url'   => 'https://isp01.provedor.com.br:8080/remote/json.php',
             'user'  => 'autodiscover_ro',
             'pass'  => 'SENHA_PAINEL2',
-            'fallback_mail_host' => 'isp01.exemplo.com.br',
+            'fallback_mail_host' => 'isp01.provedor.com.br',
         ],
 
         
@@ -99,8 +104,8 @@ Substitua `cliente.com.br` pelo domínio real (ex: `3rba.com.br`) e `mail.client
 
 | Tipo | Nome / Host | Valor / Destino | Prioridade | TTL | Obrigatório |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CNAME** | `autoconfig.cliente.com.br` | `autoconfig.eth1.com.br` | - | 3600 | ✅ (Thunderbird) |
-| **SRV** | `_autodiscover._tcp.cliente.com.br` | `0 0 443 autoconfig.eth1.com.br` | 0 | 3600 | ✅ (Outlook) |
+| **CNAME** | `autoconfig.cliente.com.br` | `autoconfig.provedor.com.br` | - | 3600 | ✅ (Thunderbird) |
+| **SRV** | `_autodiscover._tcp.cliente.com.br` | `0 0 443 autoconfig.provedor.com.br` | 0 | 3600 | ✅ (Outlook) |
 
 ### 🔍 Detalhamento dos Registros
 
