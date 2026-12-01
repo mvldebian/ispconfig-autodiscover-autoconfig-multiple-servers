@@ -85,7 +85,7 @@ Todos os domínios dos clientes devem apontar para o servidor central, que se en
 
 ## 1. Zona DNS do Domínio do Serviço (`provedor.com.br`)
 
-Estes registros devem ser criados **uma única vez** na zona DNS do domínio que hospeda a infraestrutura (ex: `eth1.com.br`). Eles garantem que os clientes de e-mail consigam encontrar o servidor de descoberta.
+Estes registros devem ser criados **uma única vez** na zona DNS do domínio que hospeda a infraestrutura (ex: `provedor.com.br`). Eles garantem que os clientes de e-mail consigam encontrar o servidor de descoberta.
 
 | Tipo | Nome / Host | Valor / Destino | TTL | Obrigatório |
 | :--- | :--- | :--- | :--- | :--- |
@@ -100,7 +100,6 @@ Estes registros devem ser criados **uma única vez** na zona DNS do domínio que
 
 Para **cada domínio de cliente** atendido pelos painéis, os seguintes registros devem ser criados na zona DNS desse cliente.
 
-Substitua `cliente.com.br` pelo domínio real (ex: `3rba.com.br`) e `mail.cliente.com.br` pelo servidor de e-mail de entrada (MX) real do cliente.
 
 | Tipo | Nome / Host | Valor / Destino | Prioridade | TTL | Obrigatório |
 | :--- | :--- | :--- | :--- | :--- | :--- |
