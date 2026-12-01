@@ -122,3 +122,12 @@ Se o DNS do cliente estiver na Cloudflare, **todos os registros de autoconfigura
 
 ### Registro.br
 O painel do Registro.br possui limitações para registros SRV em algumas versões antigas. Caso não seja possível criar o SRV diretamente, recomende ao cliente alterar os nameservers para um provedor de DNS (Cloudflare, Route 53, etc.) que suporte todos os tipos de registros.
+
+## 4. Cache e Ratelimit
+
+### Rate Limit
+O sistema conta com proteção contra abusos de solicitações para as paginas de discover que consultam as APIS e para página de dianóstico.
+Pode ser ajustado no arquivo `ratelimit.php`
+
+### Cache
+O diretório de cache deve ser padronizado conforme sua estrutura de diretórios nas páginas `lookup.php` e `ratelimit.php`
