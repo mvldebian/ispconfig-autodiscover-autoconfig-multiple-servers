@@ -1,0 +1,13 @@
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} -s [OR]
+RewriteCond %{REQUEST_FILENAME} -l [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^.*$ - [NC,L]
+
+# Outlook
+RewriteRule ^autodiscover/autodiscover\.xml$    autodiscover.php [NC,L,QSA]
+RewriteRule ^Autodiscover/Autodiscover\.xml$    autodiscover.php [NC,L,QSA]
+
+# Thunderbird (URL oficial)
+RewriteRule ^mail/config-v1\.1\.xml$            autoconfig.php   [NC,L,QSA]
